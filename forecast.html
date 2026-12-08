@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore detailed city weather forecasts, air quality alerts, and regional advisories on SkyPulse Weather.">
+  <title>Forecasts &amp; Alerts | SkyPulse Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">SkyPulse<span>.Weather</span></a>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="forecast.html" class="active">Forecasts &amp; Alerts</a></li>
+        <li><a href="gallery.html">Sky Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search city, alert, page..." aria-label="Search SkyPulse Weather">
+          <div id="searchResults" class="search-results" aria-live="polite"></div>
+        </div>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">🌙 Dark</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <span class="tag">CITY FORECASTS &amp; WEATHER SERVICES</span>
+      <h1>Regional Forecasts &amp; Weather Advisories</h1>
+      <p class="muted">Filter cities and meteorological bulletins by region or alert type, or search directly below.</p>
+    </section>
+
+    <section>
+      <div class="filter-bar">
+        <input type="search" id="catalogSearch" class="filter-search" placeholder="Filter by city, condition, or alert (e.g., Rain, Mumbai, UV, AQI)..." aria-label="Filter forecasts and alerts">
+        <div class="filter-buttons" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="india">Indian Cities</button>
+          <button type="button" class="filter-btn" data-filter="global">Global Cities</button>
+          <button type="button" class="filter-btn" data-filter="alert">Weather Alerts</button>
+        </div>
+      </div>
+
+      <p id="catalogEmptyMsg" class="empty-state" hidden>No matching city forecasts or weather advisories found.</p>
+
+      <div id="catalogGrid" class="grid">
+        <article class="card catalog-card" data-category="india" data-search="ahmedabad gujarat sunny warm 31 uv heat">
+          <span class="badge">India • Gujarat</span>
+          <h3>☀️ Ahmedabad — 31°C</h3>
+          <p class="muted">Clear sunny sky, 42% humidity, NW wind 14 km/h, UV Index 7 (High). Ideal evening outdoor conditions.</p>
+          <a href="index.html?city=Ahmedabad" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="india" data-search="mumbai maharashtra rain coastal humid 28 showers">
+          <span class="badge">India • Coastal</span>
+          <h3>🌦️ Mumbai — 28°C</h3>
+          <p class="muted">Passing coastal showers, 79% humidity, SW breeze 24 km/h, UV Index 5. Carry light rain gear.</p>
+          <a href="index.html?city=Mumbai" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="india" data-search="delhi ncr haze smog cool 22 aqi">
+          <span class="badge">India • North</span>
+          <h3>🌫️ New Delhi — 22°C</h3>
+          <p class="muted">Light morning mist &amp; haze, 58% humidity, wind 9 km/h, AQI 164 (Unhealthy for sensitive groups).</p>
+          <a href="index.html?city=Delhi" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="india" data-search="bengaluru karnataka pleasant clouds 25 breeze">
+          <span class="badge">India • South</span>
+          <h3>⛅ Bengaluru — 25°C</h3>
+          <p class="muted">Partly cloudy &amp; pleasant, 54% humidity, light easterly breeze 12 km/h, AQI 46 (Good).</p>
+          <a href="index.html?city=Bengaluru" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="india" data-search="pune maharashtra mild clear 27">
+          <span class="badge">India • West</span>
+          <h3>🌤️ Pune — 27°C</h3>
+          <p class="muted">Mild sunny afternoon with cool nights (16°C), 48% humidity, visibility 11 km.</p>
+          <a href="index.html?city=Pune" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="global" data-search="london uk rain overcast cool 11">
+          <span class="badge">Global • Europe</span>
+          <h3>🌧️ London — 11°C</h3>
+          <p class="muted">Overcast with light drizzle, 84% humidity, WSW wind 22 km/h, visibility 7 km.</p>
+          <a href="index.html?city=London" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="global" data-search="tokyo japan clear crisp 15">
+          <span class="badge">Global • Asia</span>
+          <h3>☀️ Tokyo — 15°C</h3>
+          <p class="muted">Crisp clear skies, 45% humidity, north wind 13 km/h, AQI 32 (Excellent).</p>
+          <a href="index.html?city=Tokyo" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="global" data-search="new york usa windy snow cold 4">
+          <span class="badge">Global • North America</span>
+          <h3>❄️ New York — 4°C</h3>
+          <p class="muted">Brisk winter cold front with light flurries, 66% humidity, wind 28 km/h NW.</p>
+          <a href="index.html?city=New York" class="btn small">Open Live Forecast</a>
+        </article>
+
+        <article class="card catalog-card" data-category="alert" data-search="heatwave uv advisory alert protection afternoon">
+          <span class="badge alert-badge">Advisory • UV Alert</span>
+          <h3>🔆 High UV &amp; Heat Advisory</h3>
+          <p class="muted">Peak UV levels (7–9) expected between 11:30 AM and 3:30 PM across western plains. Stay hydrated and use SPF 30+.</p>
+          <a href="register.html" class="btn small outline">Subscribe to Alerts</a>
+        </article>
+
+        <article class="card catalog-card" data-category="alert" data-search="coastal squall rain storm wind warning alert">
+          <span class="badge alert-badge">Advisory • Marine</span>
+          <h3>⛈️ Coastal Squall &amp; Gust Watch</h3>
+          <p class="muted">Moderate to heavy rain bands with 40+ km/h gusts along western coastal belts over the next 24 hours.</p>
+          <a href="contact.html" class="btn small outline">Request Area Alert</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p><strong>SkyPulse Weather</strong> — WDT-2 PCIE-2 Weather Forecast Web Application</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecasts</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

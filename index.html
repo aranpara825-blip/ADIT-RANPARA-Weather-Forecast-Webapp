@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyPulse Weather Forecast App — Live city weather forecasts, 7-day trends, severe weather alerts, radar gallery, and dark mode.">
+  <title>SkyPulse Weather | Live Weather Forecast App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">SkyPulse<span>.Weather</span></a>
+      <ul id="navMenu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="forecast.html">Forecasts &amp; Alerts</a></li>
+        <li><a href="gallery.html">Sky Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search city, alert, page..." aria-label="Search SkyPulse Weather">
+          <div id="searchResults" class="search-results" aria-live="polite"></div>
+        </div>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">🌙 Dark</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <span class="tag">REAL-TIME METEOROLOGY &amp; FORECASTS</span>
+        <h1>Smart Weather Forecasts with <span>SkyPulse</span></h1>
+        <h3 class="muted">Hourly Updates, 7-Day Outlooks, Severe Storm Alerts &amp; Air Quality Index</h3>
+        <p>Check accurate temperature, humidity, wind speed, UV index, and rainfall probability across major Indian and global cities. Switch seamlessly between °C/°F and Light/Dark themes.</p>
+
+        <form id="weatherCityForm" class="city-search-bar" novalidate>
+          <input type="text" id="weatherCityInput" placeholder="Enter city name (e.g., Ahmedabad, Mumbai, Delhi)..." aria-label="Search city weather forecast">
+          <button type="submit" class="btn">Check Weather</button>
+          <button type="button" id="unitToggle" class="btn outline" aria-label="Toggle temperature unit">°C / °F</button>
+        </form>
+        <small id="citySearchError" class="error-msg"></small>
+
+        <div class="city-pills" aria-label="Quick city selection">
+          <button type="button" class="pill-btn active" data-city="Ahmedabad">Ahmedabad</button>
+          <button type="button" class="pill-btn" data-city="Mumbai">Mumbai</button>
+          <button type="button" class="pill-btn" data-city="Delhi">Delhi</button>
+          <button type="button" class="pill-btn" data-city="Bengaluru">Bengaluru</button>
+          <button type="button" class="pill-btn" data-city="Pune">Pune</button>
+          <button type="button" class="pill-btn" data-city="London">London</button>
+          <button type="button" class="pill-btn" data-city="Tokyo">Tokyo</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="images/hero-weather.svg" alt="SkyPulse Weather Forecast Overview">
+      </div>
+    </section>
+
+    <section id="weatherDashboard" class="weather-dashboard" aria-live="polite">
+      <div class="weather-main-card card">
+        <div class="weather-header">
+          <div>
+            <span class="badge" id="wxRegion">Gujarat, India</span>
+            <h2 id="wxCityName">Ahmedabad</h2>
+            <p class="muted" id="wxUpdated">Updated Just Now • Clear &amp; Warm</p>
+          </div>
+          <div class="weather-temp-wrap">
+            <span class="weather-icon" id="wxIcon">☀️</span>
+            <div>
+              <div class="weather-temp" id="wxTemp">31°C</div>
+              <div class="muted" id="wxFeelsLike">Feels like 33°C</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="weather-metrics">
+          <div class="metric-box">
+            <span class="muted">Humidity</span>
+            <strong id="wxHumidity">42%</strong>
+          </div>
+          <div class="metric-box">
+            <span class="muted">Wind Speed</span>
+            <strong id="wxWind">14 km/h NW</strong>
+          </div>
+          <div class="metric-box">
+            <span class="muted">UV Index</span>
+            <strong id="wxUv">7 (High)</strong>
+          </div>
+          <div class="metric-box">
+            <span class="muted">Visibility</span>
+            <strong id="wxVisibility">10 km</strong>
+          </div>
+          <div class="metric-box">
+            <span class="muted">Pressure</span>
+            <strong id="wxPressure">1012 hPa</strong>
+          </div>
+          <div class="metric-box">
+            <span class="muted">Air Quality</span>
+            <strong id="wxAqi">68 (Moderate)</strong>
+          </div>
+        </div>
+
+        <div class="hourly-section">
+          <h3>Today's Hourly Forecast</h3>
+          <div id="hourlyForecastList" class="hourly-grid"></div>
+        </div>
+      </div>
+
+      <div class="forecast-week-card card">
+        <h3>7-Day Weather Outlook</h3>
+        <div id="weeklyForecastList" class="weekly-list"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Weather Intelligence Features</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🌡️</div>
+          <h3>Precision City Search</h3>
+          <p class="muted">Instant weather lookup by city name with °C / °F unit conversion and detailed atmospheric metrics.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛰️</div>
+          <h3>Satellite &amp; Radar Views</h3>
+          <p class="muted">Inspect high-resolution Doppler precipitation radar, INSAT cloud cover, and wind stream maps.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⛈️</div>
+          <h3>Severe Weather Alerts</h3>
+          <p class="muted">Stay ahead of heatwaves, monsoon squalls, dense fog, and coastal wind advisories.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌓</div>
+          <h3>Day &amp; Night Themes</h3>
+          <p class="muted">Automatic preference memory for Light Mode and Dark Mode across every page of the app.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Atmospheric Conditions Slider</h2>
+      <div class="slider" data-slider>
+        <div class="slider-track">
+          <div class="slide active">
+            <img src="images/slide-sunny.svg" alt="Clear Sunny Skies and UV Forecast" data-preview="Clear Sunny Skies — 34°C with High UV Index Advisory">
+            <div class="slide-caption">
+              <h3>Clear Sunny Skies &amp; UV Index</h3>
+              <p>Track peak afternoon UV radiation and daytime heat comfort levels.</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="images/slide-monsoon.svg" alt="Monsoon Rain and Thunderstorms" data-preview="Monsoon Radar Alert — 24°C Heavy Rain &amp; Lightning Cells">
+            <div class="slide-caption">
+              <h3>Monsoon Rain &amp; Thunderstorm Cells</h3>
+              <p>Live precipitation percentage and wind gust tracking during monsoon squalls.</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="images/slide-coastal.svg" alt="Coastal Wind and Marine Radar" data-preview="Coastal Wind Tracker — 27°C Breezy with 31 km/h Sea Breeze">
+            <div class="slide-caption">
+              <h3>Coastal Wind &amp; Marine Advisory</h3>
+              <p>Monitor sea breeze speed, humidity, and coastal pressure drops.</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="images/slide-snow.svg" alt="Alpine Cold Front and Snowfall" data-preview="Alpine Cold Front — -2°C Fresh Snowfall &amp; Mountain Chill">
+            <div class="slide-caption">
+              <h3>Alpine Snowfall &amp; Cold Front</h3>
+              <p>Sub-zero temperature alerts, snowfall depth, and mountain visibility updates.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="slider-btn prev" aria-label="Previous slide">&#10094;</button>
+        <button type="button" class="slider-btn next" aria-label="Next slide">&#10095;</button>
+        <div class="slider-dots" aria-label="Slide pagination"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Sky &amp; Radar Previews</h2>
+      <div class="grid gallery-grid">
+        <article class="card gallery-item">
+          <img src="images/gallery-satellite.svg" alt="INSAT Cloud Cover View" data-lightbox data-title="INSAT-3D Cloud Infrared" data-desc="Geostationary cloud-top infrared map tracking monsoon moisture bands.">
+          <div class="gallery-info">
+            <span class="badge">Satellite</span>
+            <h3>INSAT Cloud Cover</h3>
+            <p class="muted">Click image to open full-size radar preview.</p>
+          </div>
+        </article>
+        <article class="card gallery-item">
+          <img src="images/gallery-doppler.svg" alt="Doppler Precipitation Radar" data-lightbox data-title="Doppler Precipitation Radar" data-desc="250 km radius rain intensity scan showing light, moderate, and heavy rainfall cells.">
+          <div class="gallery-info">
+            <span class="badge">Radar</span>
+            <h3>Doppler Rain Radar</h3>
+            <p class="muted">Click image to inspect live rain cell intensity.</p>
+          </div>
+        </article>
+        <article class="card gallery-item">
+          <img src="images/gallery-lightning.svg" alt="Cumulonimbus Thunderstorm Cell" data-lightbox data-title="Severe Thunderstorm Cell" data-desc="Convective lightning activity and squall line movement alert.">
+          <div class="gallery-info">
+            <span class="badge">Storm</span>
+            <h3>Lightning &amp; Squall Cell</h3>
+            <p class="muted">Click image to enlarge storm warning snapshot.</p>
+          </div>
+        </article>
+      </div>
+      <div class="section-cta">
+        <a href="gallery.html" class="btn">Open Full Sky Gallery →</a>
+        <a href="forecast.html" class="btn outline">View All City Forecasts →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p><strong>SkyPulse Weather</strong> — WDT-2 PCIE-2 Weather Forecast Web Application</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecasts</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery & Slider Preview -->
+  <div id="lightboxModal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-content">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close image preview">✕</button>
+      <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Previous image">&#10094;</button>
+      <img id="lightboxImg" src="" alt="">
+      <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Next image">&#10095;</button>
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

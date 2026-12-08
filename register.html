@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for SkyPulse Weather to receive personalized storm warnings, daily forecasts, and air quality updates.">
+  <title>Register | SkyPulse Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">SkyPulse<span>.Weather</span></a>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="forecast.html">Forecasts &amp; Alerts</a></li>
+        <li><a href="gallery.html">Sky Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html" class="active">Register</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search city, alert, page..." aria-label="Search SkyPulse Weather">
+          <div id="searchResults" class="search-results" aria-live="polite"></div>
+        </div>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">🌙 Dark</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-section">
+      <div class="card form-card auth-card">
+        <span class="tag">CREATE ACCOUNT</span>
+        <h1>Register for Weather Alerts</h1>
+        <p class="muted">Sign up to receive daily forecast summaries and severe weather SMS/email alerts.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="regName">Full Name *</label>
+            <input type="text" id="regName" name="fullName" placeholder="Enter your full name" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" name="email" placeholder="you@example.com" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regMobile">Mobile Number *</label>
+            <input type="tel" id="regMobile" name="mobile" placeholder="10-digit mobile number (e.g., 9876543210)" maxlength="10" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regCity">Preferred Forecast City *</label>
+            <input type="text" id="regCity" name="city" placeholder="e.g., Ahmedabad, Mumbai, Delhi" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password *</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" name="password" placeholder="Min 8 chars, upper, lower, number &amp; symbol" required>
+              <button type="button" class="toggle-pass" data-target="regPassword" aria-label="Show password">Show</button>
+            </div>
+            <small class="hint-text">Must include 8+ characters, 1 uppercase, 1 lowercase, 1 number, and 1 special character.</small>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regConfirmPassword">Confirm Password *</label>
+            <div class="password-wrap">
+              <input type="password" id="regConfirmPassword" name="confirmPassword" placeholder="Re-enter your password" required>
+              <button type="button" class="toggle-pass" data-target="regConfirmPassword" aria-label="Show confirm password">Show</button>
+            </div>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="regTerms" name="terms" required>
+              <span>I agree to receive weather advisories and accept the terms of service *</span>
+            </label>
+            <small class="error-msg"></small>
+          </div>
+
+          <button type="submit" class="btn full-width">Create Weather Account</button>
+          <div id="registerSuccess" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <p class="auth-switch muted">Already registered? <a href="login.html">Login here</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p><strong>SkyPulse Weather</strong> — WDT-2 PCIE-2 Weather Forecast Web Application</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecasts</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

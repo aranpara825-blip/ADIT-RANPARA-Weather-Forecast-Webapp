@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact SkyPulse Weather — Request custom weather alerts, report local sky conditions, or get support.">
+  <title>Contact &amp; Alert Support | SkyPulse Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">SkyPulse<span>.Weather</span></a>
+      <ul id="navMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="forecast.html">Forecasts &amp; Alerts</a></li>
+        <li><a href="gallery.html">Sky Gallery</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <input type="search" id="siteSearchInput" class="search-input" placeholder="Search city, alert, page..." aria-label="Search SkyPulse Weather">
+          <div id="searchResults" class="search-results" aria-live="polite"></div>
+        </div>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">🌙 Dark</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <span class="tag">WEATHER SUPPORT &amp; REPORTS</span>
+      <h1>Contact SkyPulse Weather Desk</h1>
+      <p class="muted">Report local weather observations, request severe storm alerts for your area, or send feedback.</p>
+    </section>
+
+    <section class="contact-layout">
+      <div class="card">
+        <h2>Meteorological Helpdesk</h2>
+        <p class="muted">Our forecast monitoring desk operates 24/7 for regional advisories and API support.</p>
+        <div class="info-list">
+          <p><strong>Station:</strong> SkyPulse Weather Center, Ahmedabad</p>
+          <p><strong>Helpline:</strong> +91 98765 43210</p>
+          <p><strong>Email:</strong> alerts@skypulseweather.in</p>
+          <p><strong>Update Cycle:</strong> Every 15 Minutes</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <h2>Send Inquiry or Weather Report</h2>
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="contactName">Full Name *</label>
+            <input type="text" id="contactName" name="name" placeholder="Enter your full name" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">Email Address *</label>
+            <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMobile">Mobile Number *</label>
+            <input type="tel" id="contactMobile" name="mobile" placeholder="10-digit mobile number" maxlength="10" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contactSubject">City / Inquiry Topic *</label>
+            <input type="text" id="contactSubject" name="subject" placeholder="e.g., Heavy rain alert for Ahmedabad" required>
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Describe your weather report or alert request (min 10 characters)..." required></textarea>
+            <small class="error-msg"></small>
+          </div>
+
+          <button type="submit" class="btn">Submit Inquiry</button>
+          <div id="contactSuccess" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p><strong>SkyPulse Weather</strong> — WDT-2 PCIE-2 Weather Forecast Web Application</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecasts</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
